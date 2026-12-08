@@ -216,15 +216,22 @@ itself, then returns to its everyday look. The date of the player's own
 device decides; nothing needs switching on or off. The rules, the texts and
 the colours of the five constellations never change with the season.
 
-- **Palette** — a pine-green night (`#0c1613`) and snow-white paper
-  (`#f6f1e7`), pine ink, cranberry for the main buttons (`#c8423f` /
-  `#b23a37`), warm gold.
-- **The stars are hung like baubles**: a gold cap and loop above each disc,
-  a small highlight on its glass. Ring, figure, number and sparks unchanged.
+- **Palette**, frankly festive: holly green, berry red, gold and snow
+  white. A deep forest night (`#0f2a20`) or warm cream paper (`#fbf3e4`),
+  berry-red main buttons (`#d7263d` / `#c8202f`) and initials, and a red
+  game header edged in gold.
+- **The stars are hung like baubles**: a gold cap and loop, a highlight on
+  the glass, a fuller colour and a thicker ring. My hidden stars are
+  **presents not opened yet**: their colour, a gold ribbon ring and a red
+  bow.
 - **Decorations**, all still: a garland of lights in the five constellation
-  colours (across the top of the page, and hanging from the game header), a
-  few snowflakes, snowy hills with pine trees, holly at the foot of the
-  eclipse, and a "Holiday edition" badge on the home screen.
+  colours (across the top of the page, and hanging from the red header),
+  snowflakes, snowy hills with decorated trees (baubles, tinsel, a gold star)
+  and wrapped presents, holly at the foot of the eclipse and before each
+  panel title, a red "Holiday edition" badge, a candy-cane top and a bow on
+  the home and lobby cards, a candy-cane stripe on the turn banner (red on
+  my turn), room code letters in red and green, constellation buttons
+  wrapped with a gold ribbon, the winner's call on a red ribbon.
 - **Movement** stays rare: one short snowfall when the page opens, and one
   over the eclipse after a won game. None under "reduce motion".
 - **Sound**: a won game plays the opening of *Jingle Bells* (1857, public

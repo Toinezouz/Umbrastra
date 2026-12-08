@@ -101,6 +101,12 @@ event, no translation key, no `data-testid`.
 | page `#eef2f8` / `#05080f` | `#f3f2ee` / `#0e121b` (`THEME_COLORS`, `index.html`) | warm paper, soft night |
 | new tokens | `--c-gold-tint`, `--c-gold-wash`, `--c-accent-tint`, `--c-magenta-tint`, `--btn-primary-*`, `--star-ink` | flat tints instead of gradients |
 
+### 1.11 — a more festive Christmas
+
+The Christmas season gets brighter colours and more decorations
+(`season.css`, `SkyBackdrop`); `CHRISTMAS_THEME_COLORS` becomes `#fbf3e4` /
+`#0f2a20`. No other change.
+
 ### 1.10 — the Christmas season
 
 A seasonal look, decided by the date alone (1 December – 6 January); no

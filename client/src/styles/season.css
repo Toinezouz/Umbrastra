@@ -10,125 +10,130 @@
    short snowfall when the page opens, and one at the end of a won game.
    ========================================================================== */
 
-/* --- Palette ----------------------------------------------------------------- */
+/* --- Palette -----------------------------------------------------------------
+   Christmas colours, frankly: holly green, berry red, gold, snow white. */
 
-/* Light: snow-white paper, pine ink, cranberry. */
+/* Light: warm cream paper, holly-green ink, berry red, gold. */
 :root[data-season='christmas'] {
-  --c-cream: #f6f1e7;
-  --c-cream-deep: #ede5d6;
-  --c-cream-shadow: #ddd3c1;
-  --c-paper: #fffdf8;
-  --c-ink: #1f2a24;
-  --c-ink-soft: #55625a;
-  --c-violet: #a3302e;
-  --c-violet-dark: #87262a;
+  --c-cream: #fbf3e4;
+  --c-cream-deep: #f3e6cf;
+  --c-cream-shadow: #e6d5b8;
+  --c-paper: #fffaf0;
+  --c-ink: #1d3327;
+  --c-ink-soft: #4d6355;
+  --c-violet: #b3202f;
+  --c-violet-dark: #941a27;
   --c-magenta: #8a2f4f;
-  --c-gold: #7d5a0c;
-  --c-gold-bright: #d9a93a;
-  --c-on-vivid: #1f2a24;
-  --c-line: rgba(31, 42, 36, 0.2);
-  --c-line-soft: rgba(31, 42, 36, 0.1);
-  --c-wash: rgba(31, 42, 36, 0.045);
-  --c-rule: rgba(31, 42, 36, 0.14);
-  --c-dot: rgba(31, 42, 36, 0.14);
-  --c-dot-soft: rgba(31, 42, 36, 0.08);
-  --c-bar: rgba(246, 241, 231, 0.94);
-  --c-rays: rgba(31, 42, 36, 0.1);
-  --c-veil: #f6f1e7;
-  --c-toast-bg: #1f3a30;
-  --c-toast-fg: #f6f1e7;
-  --c-gold-tint: rgba(217, 169, 58, 0.2);
-  --c-gold-wash: rgba(217, 169, 58, 0.13);
-  --c-accent-tint: rgba(163, 48, 46, 0.08);
-  --c-magenta-tint: rgba(138, 47, 79, 0.1);
-  --btn-primary-bg: #b23a37;
-  --btn-primary-bg-hover: #9e3230;
-  --btn-primary-ink: #fffdf8;
-  --rack-face: #fffdf8;
-  --rack-line-rgb: 31, 42, 36;
-  --plate-face: #1f3a30;
-  --plate-ink: #f6f1e7;
-  --eclipse-face: #102019;
-  --sky-face: #14261f;
-  --shadow-rgb: 31, 42, 36;
+  --c-gold: #7a5600;
+  --c-gold-bright: #f2b632;
+  --c-on-vivid: #1d3327;
+  --c-line: rgba(29, 51, 39, 0.22);
+  --c-line-soft: rgba(29, 51, 39, 0.11);
+  --c-wash: rgba(31, 107, 68, 0.07);
+  --c-rule: rgba(179, 32, 47, 0.24);
+  --c-dot: rgba(29, 51, 39, 0.16);
+  --c-dot-soft: rgba(29, 51, 39, 0.09);
+  --c-bar: #a3192a;
+  --c-rays: rgba(29, 51, 39, 0.12);
+  --c-veil: #fbf3e4;
+  --c-toast-bg: #1f6b44;
+  --c-toast-fg: #fffaf0;
+  --c-gold-tint: rgba(242, 182, 50, 0.24);
+  --c-gold-wash: rgba(242, 182, 50, 0.16);
+  --c-accent-tint: rgba(179, 32, 47, 0.1);
+  --c-magenta-tint: rgba(138, 47, 79, 0.12);
+  --btn-primary-bg: #c8202f;
+  --btn-primary-bg-hover: #ad1b29;
+  --btn-primary-ink: #ffffff;
+  --rack-face: #fffaf0;
+  --rack-line-rgb: 29, 51, 39;
+  --plate-face: #c8202f;
+  --plate-ink: #ffffff;
+  --eclipse-face: #12301f;
+  --sky-face: #173a2c;
+  --shadow-rgb: 60, 30, 20;
   /* Decorations. */
   --snow: #ffffff;
-  --snow-shade: #e4ddcf;
-  --pine: rgba(31, 58, 48, 0.34);
-  --flake: rgba(85, 110, 130, 0.35);
-  --ornament-cap: #c9a24a;
-  --garland-wire: rgba(31, 42, 36, 0.45);
+  --snow-shade: #efe6d6;
+  --flake: rgba(110, 150, 175, 0.55);
+  --ornament-cap: #d9a62a;
+  --garland-wire: rgba(29, 51, 39, 0.55);
+  --xmas-red: #d7263d;
+  --xmas-green: #1f8a4c;
+  --xmas-gold: #f7c948;
 }
 
-/* Dark: a pine-green Christmas night, snow-white text. */
+/* Dark: a deep forest night, snow-white text, berry red and gold. */
 :root[data-theme='dark'][data-season='christmas'] {
-  --c-cream: #0c1613;
-  --c-cream-deep: #10201b;
-  --c-cream-shadow: #070d0b;
-  --c-paper: #13241f;
-  --c-ink: #eef0e8;
-  --c-ink-soft: #a9b8ae;
-  --c-violet: #f0a3a3;
-  --c-violet-dark: #e48a8a;
-  --c-magenta: #f3b0c0;
-  --c-gold: #f0cf7a;
-  --c-gold-bright: #f2d27e;
-  --c-surface-hi: #1a2f28;
-  --c-field: #0a1310;
-  --c-line: rgba(238, 240, 232, 0.16);
-  --c-line-soft: rgba(238, 240, 232, 0.08);
-  --c-wash: rgba(238, 240, 232, 0.045);
-  --c-rule: rgba(238, 240, 232, 0.1);
-  --c-gloss-panel: rgba(19, 36, 31, 0.7);
-  --c-dot: rgba(238, 240, 232, 0.3);
-  --c-dot-soft: rgba(238, 240, 232, 0.15);
-  --c-bar: rgba(12, 22, 19, 0.94);
-  --c-rays: rgba(238, 240, 232, 0.08);
-  --c-veil: #0c1613;
-  --c-toast-bg: #1f3a30;
-  --c-toast-fg: #eef0e8;
-  --c-gold-tint: rgba(242, 210, 126, 0.14);
-  --c-gold-wash: rgba(242, 210, 126, 0.05);
-  --c-accent-tint: rgba(240, 163, 163, 0.1);
-  --c-magenta-tint: rgba(243, 176, 192, 0.1);
-  --btn-primary-bg: #c8423f;
-  --btn-primary-bg-hover: #d65450;
-  --btn-primary-ink: #fffdf8;
-  --rack-face: #13241f;
-  --rack-line-rgb: 238, 240, 232;
-  --rack-slot-filled: rgba(238, 240, 232, 0.05);
-  --plate-face: #1f3a30;
-  --plate-ink: #eef0e8;
-  --eclipse-face: #0a1512;
-  --sky-face: #0d1915;
+  --c-cream: #0f2a20;
+  --c-cream-deep: #123226;
+  --c-cream-shadow: #081a13;
+  --c-paper: #163a2c;
+  --c-ink: #fdf6e8;
+  --c-ink-soft: #c3d6c9;
+  --c-violet: #ff9b94;
+  --c-violet-dark: #ff827a;
+  --c-magenta: #ffb3c4;
+  --c-gold: #ffd76a;
+  --c-gold-bright: #f7c948;
+  --c-surface-hi: #1d4636;
+  --c-field: #0c2219;
+  --c-line: rgba(253, 246, 232, 0.2);
+  --c-line-soft: rgba(253, 246, 232, 0.1);
+  --c-wash: rgba(253, 246, 232, 0.06);
+  --c-rule: rgba(247, 201, 72, 0.3);
+  --c-gloss-panel: rgba(22, 58, 44, 0.7);
+  --c-dot: rgba(253, 246, 232, 0.4);
+  --c-dot-soft: rgba(253, 246, 232, 0.2);
+  --c-bar: #9e1b28;
+  --c-rays: rgba(253, 246, 232, 0.1);
+  --c-veil: #0f2a20;
+  --c-toast-bg: #1f6b44;
+  --c-toast-fg: #fdf6e8;
+  --c-gold-tint: rgba(247, 201, 72, 0.18);
+  --c-gold-wash: rgba(247, 201, 72, 0.08);
+  --c-accent-tint: rgba(255, 155, 148, 0.12);
+  --c-magenta-tint: rgba(255, 179, 196, 0.12);
+  --btn-primary-bg: #d7263d;
+  --btn-primary-bg-hover: #e33a50;
+  --btn-primary-ink: #ffffff;
+  --rack-face: #163a2c;
+  --rack-line-rgb: 253, 246, 232;
+  --rack-slot-filled: rgba(253, 246, 232, 0.06);
+  --plate-face: #c8202f;
+  --plate-ink: #ffffff;
+  --eclipse-face: #0b2018;
+  --sky-face: #0d241b;
   --shadow-rgb: 0, 0, 0;
-  --snow: #e8eee9;
-  --snow-shade: #c9d4cd;
-  --pine: rgba(4, 10, 8, 0.75);
-  --flake: rgba(238, 240, 232, 0.32);
-  --ornament-cap: #d4b25e;
-  --garland-wire: rgba(238, 240, 232, 0.35);
+  --snow: #f4f8f5;
+  --snow-shade: #d6e2da;
+  --flake: rgba(255, 255, 255, 0.55);
+  --ornament-cap: #e0b440;
+  --garland-wire: rgba(253, 246, 232, 0.45);
+  --xmas-red: #e0303f;
+  --xmas-green: #2a9a58;
+  --xmas-gold: #f7c948;
 }
 
 /* High contrast keeps its stronger text and lines, in the season's tones. */
 :root[data-season='christmas'][data-contrast='high'] {
-  --c-ink: #0e1511;
-  --c-ink-soft: #33403a;
-  --c-line: rgba(31, 42, 36, 0.5);
-  --c-line-soft: rgba(31, 42, 36, 0.28);
-  --c-rule: rgba(31, 42, 36, 0.42);
-  --c-gold: #5f4408;
-  --c-violet: #85211f;
+  --c-ink: #0d1d14;
+  --c-ink-soft: #2c4034;
+  --c-line: rgba(29, 51, 39, 0.5);
+  --c-line-soft: rgba(29, 51, 39, 0.28);
+  --c-rule: rgba(29, 51, 39, 0.45);
+  --c-gold: #5a3f00;
+  --c-violet: #86131f;
 }
 
 :root[data-theme='dark'][data-season='christmas'][data-contrast='high'] {
-  --c-ink: #fbfcf8;
-  --c-ink-soft: #d2dcd5;
-  --c-line: rgba(238, 240, 232, 0.42);
-  --c-line-soft: rgba(238, 240, 232, 0.24);
-  --c-rule: rgba(238, 240, 232, 0.36);
-  --c-gold: #f6dd9c;
-  --c-violet: #f7c0c0;
+  --c-ink: #ffffff;
+  --c-ink-soft: #e1ece4;
+  --c-line: rgba(253, 246, 232, 0.45);
+  --c-line-soft: rgba(253, 246, 232, 0.26);
+  --c-rule: rgba(247, 201, 72, 0.55);
+  --c-gold: #ffe39a;
+  --c-violet: #ffc2bd;
   --star-ink: #ffffff;
 }
 
@@ -141,8 +146,16 @@
 
 [data-season='christmas'] .sky {
   background:
-    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(200, 66, 63, 0.07), transparent 70%),
-    radial-gradient(ellipse 70% 40% at 50% 110%, rgba(232, 238, 233, 0.05), transparent 70%);
+    radial-gradient(ellipse 80% 55% at 50% -12%, rgba(215, 38, 61, 0.22), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 0% 100%, rgba(42, 154, 88, 0.25), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 100% 100%, rgba(42, 154, 88, 0.25), transparent 70%);
+}
+
+:root[data-season='christmas']:not([data-theme='dark']) .sky {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -12%, rgba(215, 38, 61, 0.12), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 0% 100%, rgba(31, 138, 76, 0.12), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 100% 100%, rgba(31, 138, 76, 0.12), transparent 70%);
 }
 
 .sky__garland {
@@ -150,38 +163,39 @@
   top: 0;
   left: 0;
   width: 100%;
-  height: 46px;
+  height: 64px;
 }
 
 .sky__flake {
   position: absolute;
   fill: none;
   stroke: var(--flake);
-  stroke-width: 1.4;
+  stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
+/* Snow on the ground: low, so that the footer above it stays readable. */
 .sky__hills {
   position: absolute;
   left: 0;
   bottom: 0;
   width: 100%;
-  height: 110px;
+  height: 80px;
 }
 
 .sky__hill--back {
   fill: var(--snow-shade);
-  opacity: 0.18;
+  opacity: 0.5;
 }
 
 .sky__hill--front {
   fill: var(--snow);
-  opacity: 0.16;
+  opacity: 0.85;
 }
 
 :root:not([data-theme='dark']) .sky__hill--back {
-  opacity: 0.8;
+  opacity: 0.9;
 }
 
 :root:not([data-theme='dark']) .sky__hill--front {
@@ -190,8 +204,50 @@
 
 .sky__tree {
   position: absolute;
-  bottom: 24px;
-  fill: var(--pine);
+  bottom: 14px;
+  overflow: visible;
+}
+
+.sky__pine {
+  fill: var(--xmas-green);
+}
+
+.sky__trunk {
+  fill: #6b4226;
+}
+
+.sky__tinsel {
+  fill: none;
+  stroke: var(--xmas-gold);
+  stroke-width: 0.8;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.sky__topper {
+  fill: var(--xmas-gold);
+}
+
+.sky__gift {
+  position: absolute;
+  bottom: 12px;
+}
+
+/* On a phone the edges are narrow: smaller trees, no presents. */
+@media (max-width: 600px) {
+  .sky__tree {
+    transform: scale(0.6);
+    transform-origin: bottom center;
+  }
+
+  .sky__gift {
+    display: none;
+  }
+}
+
+/* The page's last line stays above the snow. */
+[data-season='christmas'] .site-footer {
+  padding-bottom: 72px;
 }
 
 /* One snowfall when the page opens: a single pass, then the flakes melt
@@ -213,7 +269,7 @@
 }
 
 :root:not([data-theme='dark']) .sky__snowfall {
-  --snow: rgba(120, 145, 165, 0.55);
+  --snow: rgba(110, 150, 175, 0.7);
 }
 
 @keyframes gf-snowfall {
@@ -248,7 +304,7 @@
 
 .garland__glow {
   fill: var(--tile-face);
-  opacity: 0.14;
+  opacity: 0.28;
 }
 
 .garland__cap {
@@ -266,8 +322,34 @@
   right: 0;
   top: 100%;
   width: 100%;
-  height: 22px;
-  margin-top: -3px;
+  height: 28px;
+  margin-top: -4px;
+}
+
+/* --- The game header: berry red, like a ribbon across the table ------------------ */
+
+[data-season='christmas'] .game-header {
+  /* Local colours: snow-white ink on the red band. */
+  --c-ink: #ffffff;
+  --c-ink-soft: #ffd9d4;
+  --c-wash: rgba(255, 255, 255, 0.14);
+  --c-line: rgba(255, 255, 255, 0.35);
+  --c-paper: #b52232;
+  --c-surface-hi: #c42b3c;
+  --c-accent-tint: rgba(255, 255, 255, 0.18);
+  --c-violet: #ffffff;
+  --c-rule: rgba(255, 255, 255, 0.25);
+  background: var(--c-bar);
+  border-bottom: 2px solid var(--xmas-gold);
+  color: var(--c-ink);
+}
+
+[data-season='christmas'] .game-header .brand__word {
+  color: #ffffff;
+}
+
+[data-season='christmas'] .game-header__net::before {
+  background: #8ff0b8;
 }
 
 /* --- Brand: holly at the foot of the eclipse -------------------------------------- */
@@ -287,12 +369,13 @@
 .home__season {
   display: inline-flex;
   align-items: center;
-  gap: 0.4em;
+  gap: 0.45em;
   margin: var(--sp-4) 0 0;
-  padding: 0.25em 0.8em;
+  padding: 0.35em 1em;
   border-radius: var(--r-pill);
-  background: var(--c-accent-tint);
-  color: var(--c-violet);
+  background: var(--btn-primary-bg);
+  color: #ffffff;
+  box-shadow: inset 0 0 0 2px var(--xmas-gold);
   font-family: var(--font-title);
   font-size: var(--fs-xs);
   font-weight: 600;
@@ -302,6 +385,101 @@
 
 [data-season='christmas'] .home__tagline {
   margin-top: var(--sp-3);
+}
+
+/* The home card is a present: a candy-cane edge on top and a bow. */
+[data-season='christmas'] .home__card,
+[data-season='christmas'] .lobby__card {
+  background:
+    repeating-linear-gradient(135deg, var(--xmas-red) 0 10px, #ffffff 10px 20px) top / 100% 6px no-repeat,
+    var(--c-paper);
+  border-color: var(--c-rule);
+  padding-top: calc(var(--sp-5) + 6px);
+}
+
+[data-season='christmas'] .home__card::before,
+[data-season='christmas'] .lobby__card::before {
+  content: '';
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  width: 64px;
+  height: 34px;
+  transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 34'%3E%3Cpath d='M32 20C22 2 4 4 8 18c2 7 14 6 24 2Z' fill='%23d7263d'/%3E%3Cpath d='M32 20C42 2 60 4 56 18c-2 7-14 6-24 2Z' fill='%23d7263d'/%3E%3Cpath d='M30 21l-9 13h6l5-9zM34 21l9 13h-6l-5-9z' fill='%23b01e31'/%3E%3Ccircle cx='32' cy='20' r='5.5' fill='%23f7c948'/%3E%3C/svg%3E") center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* Panel titles open with a sprig of holly. */
+[data-season='christmas'] .panel__title::before {
+  content: '';
+  flex: none;
+  width: 18px;
+  height: 14px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 28'%3E%3Cpath d='M17 16C14 8 6 5 1 8c2 2 0 4 2 5-2 1 1 4-1 5 6 3 12 2 15-2Z' fill='%232a9a58'/%3E%3Cpath d='M19 16c3-8 11-11 16-8-2 2 0 4-2 5 2 1-1 4 1 5-6 3-12 2-15-2Z' fill='%231f8a4c'/%3E%3Ccircle cx='15' cy='16' r='3.4' fill='%23e0303f'/%3E%3Ccircle cx='21' cy='16' r='3.4' fill='%23e0303f'/%3E%3Ccircle cx='18' cy='11' r='3.4' fill='%23e0303f'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Initials, the room code: berry red and holly green, in turn. */
+[data-season='christmas'] .lobby__char {
+  background: var(--xmas-red);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+[data-season='christmas'] .lobby__char:nth-child(even) {
+  background: var(--xmas-green);
+}
+
+/* My turn: a candy-cane stripe down the banner. */
+[data-season='christmas'] .turn-indicator {
+  --turn-accent: transparent;
+  padding-left: calc(var(--sp-4) + 6px);
+  background:
+    repeating-linear-gradient(180deg, var(--xmas-green) 0 9px, #ffffff 9px 18px) left / 7px 100% no-repeat,
+    var(--c-paper);
+}
+
+[data-season='christmas'] .turn-indicator--mine {
+  background:
+    repeating-linear-gradient(180deg, var(--xmas-red) 0 9px, #ffffff 9px 18px) left / 7px 100% no-repeat,
+    linear-gradient(var(--c-gold-wash), var(--c-gold-wash)),
+    var(--c-paper);
+}
+
+[data-season='christmas'] .turn-indicator--answer {
+  background:
+    repeating-linear-gradient(180deg, var(--xmas-gold) 0 9px, #ffffff 9px 18px) left / 7px 100% no-repeat,
+    linear-gradient(var(--c-magenta-tint), var(--c-magenta-tint)),
+    var(--c-paper);
+}
+
+/* The constellation buttons: more colour, like wrapped presents. */
+[data-season='christmas'] .color-button {
+  background:
+    linear-gradient(90deg, transparent 46%, color-mix(in srgb, var(--xmas-gold) 55%, transparent) 46% 54%, transparent 54%),
+    color-mix(in srgb, var(--tile-face) 30%, var(--c-paper));
+  border-color: var(--tile-face);
+}
+
+[data-season='christmas'] .color-button:hover:not(:disabled) {
+  background:
+    linear-gradient(90deg, transparent 46%, var(--xmas-gold) 46% 54%, transparent 54%),
+    color-mix(in srgb, var(--tile-face) 45%, var(--c-paper));
+}
+
+[data-season='christmas'] .color-button__label,
+[data-season='christmas'] .color-button__count {
+  position: relative;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--c-paper) 80%, transparent);
+}
+
+/* Toasts: holly green with a gold edge. */
+[data-season='christmas'] .toast {
+  box-shadow:
+    inset 0 0 0 1px rgba(247, 201, 72, 0.5),
+    0 10px 28px -10px rgba(var(--shadow-rgb), 0.45);
 }
 
 /* --- Stars, hung like baubles ---------------------------------------------------------
@@ -325,16 +503,42 @@
 }
 
 [data-season='christmas'] .tile:not(.tile-back) {
+  border-width: 3px;
   background:
-    radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.14), transparent 26%),
-    color-mix(in srgb, var(--tile-face, transparent) 15%, var(--sky-face));
+    radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.28), transparent 24%),
+    radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--tile-face, transparent) 34%, var(--sky-face)), color-mix(in srgb, var(--tile-face, transparent) 14%, var(--sky-face)) 75%);
+}
+
+[data-season='christmas'] .tile--xs:not(.tile-back) {
+  border-width: 1.5px;
 }
 
 [data-season='christmas'] .tile--clickable:not(.tile-back):hover:not(:disabled),
 [data-season='christmas'] .tile--selected:not(.tile-back) {
   background:
-    radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.16), transparent 26%),
-    color-mix(in srgb, var(--tile-face, transparent) 30%, var(--sky-face));
+    radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.32), transparent 24%),
+    radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--tile-face, transparent) 48%, var(--sky-face)), color-mix(in srgb, var(--tile-face, transparent) 24%, var(--sky-face)) 75%);
+}
+
+/* My hidden stars are presents not opened yet: their colour, a gold ribbon
+   ring and a red bow on top instead of the cap. */
+[data-season='christmas'] .tile-back {
+  background:
+    radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.22), transparent 24%),
+    color-mix(in srgb, var(--tile-face, transparent) 62%, var(--eclipse-face));
+}
+
+[data-season='christmas'] .tile-back::before {
+  border: 2px solid var(--xmas-gold);
+  opacity: 0.9;
+}
+
+[data-season='christmas'] .tile-back:not(.tile--xs)::after {
+  top: calc(var(--tile-w) * -0.22);
+  width: calc(var(--tile-w) * 0.5);
+  height: calc(var(--tile-w) * 0.28);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 34'%3E%3Cpath d='M32 20C22 2 4 4 8 18c2 7 14 6 24 2Z' fill='%23d7263d'/%3E%3Cpath d='M32 20C42 2 60 4 56 18c-2 7-14 6-24 2Z' fill='%23d7263d'/%3E%3Cpath d='M30 21l-9 13h6l5-9zM34 21l9 13h-6l-5-9z' fill='%23b01e31'/%3E%3Ccircle cx='32' cy='20' r='5.5' fill='%23f7c948'/%3E%3C/svg%3E") center / contain no-repeat;
+  border-radius: 0;
 }
 
 /* Stacked stars: only the top one shows its cap, so no cap ever covers the
@@ -379,7 +583,19 @@
 }
 
 [data-season='christmas'] .game-over {
-  background: radial-gradient(ellipse at 50% 25%, #16302a 0%, #0c1613 70%);
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(215, 38, 61, 0.3), transparent 70%),
+    radial-gradient(ellipse at 50% 25%, #1b4434 0%, #0f2a20 70%);
+}
+
+/* The winner's call, in gold on a red ribbon. */
+[data-season='christmas'] .celebration.is-won .celebration__title {
+  display: inline-block;
+  padding: 0.15em 0.7em;
+  border-radius: var(--r-md);
+  background: #c8202f;
+  color: #ffe39a;
+  box-shadow: inset 0 0 0 3px #f7c948;
 }
 
 /* --- Reduced motion: no snowfall at all ----------------------------------------------- */

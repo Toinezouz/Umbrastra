@@ -17,14 +17,31 @@ const FLAKES = [
   { x: 68, y: 14, s: 10 },
 ];
 
-/** Pine trees standing on the snowy hills: position (% from the left) and height (px). */
+/** Decorated trees standing on the snowy hills: position (% from the left) and height (px). */
 const TREES = [
-  { x: 4, h: 62 },
-  { x: 8.5, h: 44 },
-  { x: 13, h: 34 },
-  { x: 84, h: 38 },
-  { x: 89.5, h: 58 },
-  { x: 94.5, h: 46 },
+  { x: 2, h: 150 },
+  { x: 9, h: 104 },
+  { x: 86, h: 112 },
+  { x: 93, h: 160 },
+];
+
+/** Presents under the trees: position (%), size (px) and wrapping colours. */
+const GIFTS = [
+  { x: 6.5, s: 34, paper: '#d7263d', ribbon: '#f7c948' },
+  { x: 13.5, s: 26, paper: '#1f8a4c', ribbon: '#ffffff' },
+  { x: 82, s: 30, paper: '#f7c948', ribbon: '#d7263d' },
+  { x: 90.5, s: 24, paper: '#2f6fd6', ribbon: '#ffffff' },
+];
+
+/** Baubles hanging on each tree, in the tree's own frame (40 x 60). */
+const TREE_BAUBLES = [
+  { cx: 17, cy: 19, c: '#d7263d' },
+  { cx: 24, cy: 25, c: '#f7c948' },
+  { cx: 13, cy: 33, c: '#2f6fd6' },
+  { cx: 27, cy: 38, c: '#d7263d' },
+  { cx: 19, cy: 44, c: '#f7c948' },
+  { cx: 9, cy: 49, c: '#e9e3ff' },
+  { cx: 31, cy: 50, c: '#2f6fd6' },
 ];
 
 /**
@@ -36,8 +53,9 @@ const TREES = [
  * technologies. Styles: `.sky` in base.css.
  *
  * During the Christmas season (see lib/season.ts) the same night gets a
- * garland of lights in the five constellation colours, a few snowflakes,
- * snowy hills with pine trees, and one short snowfall when the page opens
+ * garland of lights in the five constellation colours, snowflakes, snowy
+ * hills with decorated trees and presents, and one short snowfall when the
+ * page opens
  * (styles: season.css). Still everything else.
  */
 export function SkyBackdrop(): JSX.Element {
@@ -68,11 +86,35 @@ export function SkyBackdrop(): JSX.Element {
             <svg
               key={String(x)}
               className="sky__tree"
-              viewBox="0 0 40 60"
-              style={{ left: `${String(x)}%`, height: h, width: (h * 2) / 3 }}
+              viewBox="0 0 40 64"
+              style={{ left: `${String(x)}%`, height: h, width: (h * 40) / 64 }}
               focusable="false"
             >
-              <path d="M20 2 L31 20 H25 L35 36 H27 L38 54 H2 L13 36 H5 L15 20 H9Z M18 54h4v6h-4Z" />
+              <rect x="17.5" y="55" width="5" height="8" className="sky__trunk" />
+              <path d="M20 6 L31 22 H25 L35 38 H28 L39 56 H1 L12 38 H5 L15 22 H9Z" className="sky__pine" />
+              <path d="M11 24 Q21 29 29 23 M8 40 Q20 46 33 39" className="sky__tinsel" />
+              {TREE_BAUBLES.map(({ cx, cy, c }) => (
+                <circle key={`${String(cx)}-${String(cy)}`} cx={cx} cy={cy} r="1.9" fill={c} />
+              ))}
+              <path
+                d="M20 0.5l1.5 3.3 3.6.4-2.7 2.4.8 3.5L20 8.3l-3.2 1.8.8-3.5-2.7-2.4 3.6-.4Z"
+                className="sky__topper"
+              />
+            </svg>
+          ))}
+          {GIFTS.map(({ x, s, paper, ribbon }) => (
+            <svg
+              key={String(x)}
+              className="sky__gift"
+              viewBox="0 0 20 20"
+              style={{ left: `${String(x)}%`, width: s, height: s }}
+              focusable="false"
+            >
+              <rect x="1" y="6" width="18" height="14" rx="1" fill={paper} />
+              <rect x="0" y="5" width="20" height="4" rx="1" fill={paper} />
+              <rect x="8.5" y="5" width="3" height="15" fill={ribbon} />
+              <rect x="0" y="6.2" width="20" height="1.6" fill={ribbon} />
+              <path d="M10 5 C6 0 3 2 5 4.6 Z M10 5 C14 0 17 2 15 4.6 Z" fill={ribbon} />
             </svg>
           ))}
         </>

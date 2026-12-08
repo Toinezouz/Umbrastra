@@ -31,10 +31,10 @@ export const THEME_COLORS: Record<Theme, string> = {
   dark: '#0e121b',
 };
 
-/** The same during the Christmas season (see season.ts): pine night, snow paper. */
+/** The same during the Christmas season (see season.ts): forest night, cream paper. */
 export const CHRISTMAS_THEME_COLORS: Record<Theme, string> = {
-  light: '#f6f1e7',
-  dark: '#0c1613',
+  light: '#fbf3e4',
+  dark: '#0f2a20',
 };
 
 /**
