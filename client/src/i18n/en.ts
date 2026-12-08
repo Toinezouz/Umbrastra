@@ -114,6 +114,7 @@ export const en = {
   'theme.current': 'Theme: {mode}. Click to change.',
   'contrast.label': 'High contrast',
   'header.more': 'More options',
+  'season.christmas': 'Holiday edition',
 
   // --- Opening draw -------------------------------------------------------
   'roulette.question': 'Who goes first?',

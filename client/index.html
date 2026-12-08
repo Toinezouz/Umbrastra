@@ -35,18 +35,29 @@
         dependency; React takes over afterwards (see client/src/lib/theme.ts).
       */
       (function () {
+        var root = document.documentElement;
+        // The season, from the date alone (same dates as
+        // client/src/lib/season.ts): Christmas from 1 December to 6 January.
+        var now = new Date();
+        var christmas = now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 6);
+        if (christmas) root.dataset.season = 'christmas';
+        var light = false;
         try {
           // 'noctalis:prefs': the name of the game up to version 1.3.
           var raw =
             window.localStorage.getItem('umbrastra:prefs') ||
             window.localStorage.getItem('noctalis:prefs');
-          if (raw && JSON.parse(raw).theme === 'light') {
-            document.documentElement.dataset.theme = 'light';
-            var meta = document.querySelector('meta[name="theme-color"]');
-            if (meta) meta.setAttribute('content', '#f3f2ee');
-          }
+          light = Boolean(raw && JSON.parse(raw).theme === 'light');
         } catch (error) {
           // Storage unavailable: the page keeps the default theme.
+        }
+        if (light) root.dataset.theme = 'light';
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta && (light || christmas)) {
+          meta.setAttribute(
+            'content',
+            christmas ? (light ? '#f6f1e7' : '#0c1613') : '#f3f2ee'
+          );
         }
       })();
     </script>

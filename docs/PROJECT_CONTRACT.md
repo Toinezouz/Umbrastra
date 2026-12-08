@@ -101,6 +101,19 @@ event, no translation key, no `data-testid`.
 | page `#eef2f8` / `#05080f` | `#f3f2ee` / `#0e121b` (`THEME_COLORS`, `index.html`) | warm paper, soft night |
 | new tokens | `--c-gold-tint`, `--c-gold-wash`, `--c-accent-tint`, `--c-magenta-tint`, `--btn-primary-*`, `--star-ink` | flat tints instead of gradients |
 
+### 1.10 — the Christmas season
+
+A seasonal look, decided by the date alone (1 December – 6 January); no
+signature of `@umbrastra/shared` changes and no event.
+
+| Added | Where | Why |
+| --- | --- | --- |
+| `seasonFor()`, `currentSeason()`, `applySeason()`, `<html data-season="christmas">` | `client/src/lib/season.ts`, `index.html` (before the first paint) | the season, from the player's own date |
+| `CHRISTMAS_THEME_COLORS` | `theme.ts` | the browser bar follows the season's page colour |
+| `Garland` | `client/src/components/ui/Garland.tsx` | lights in the five constellation colours |
+| `client/src/styles/season.css` | loaded after the other stylesheets | the season's palette and decorations |
+| key `season.christmas`, icon `snowflake`, `data-testid` `season-badge` | home screen | "Holiday edition" |
+
 ### 1.9 — comfort
 
 Twelve refinements of the 1.8 look; no signature of `@umbrastra/shared`
@@ -394,6 +407,7 @@ function SkyChart(): JSX.Element;
 function Celebration(props: CelebrationProps): JSX.Element;
 function useFreshIds(ids: readonly string[], durationMs?: number): ReadonlySet<string>;
 function SkyBackdrop(): JSX.Element;
+function Garland(props: { className?: string }): JSX.Element;
 function ContrastSwitch(props: ContrastSwitchProps): JSX.Element;
 function Icon(props: IconProps): JSX.Element;
 

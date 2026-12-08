@@ -7,6 +7,8 @@ import { LanguageSwitch } from '../ui/LanguageSwitch.js';
 import { BrandMark } from '../ui/BrandMark.js';
 import { ThemeSwitch } from '../ui/ThemeSwitch.js';
 import { ContrastSwitch } from '../ui/ContrastSwitch.js';
+import { Garland } from '../ui/Garland.js';
+import { currentSeason } from '../../lib/season.js';
 import type { Theme } from '../../lib/theme.js';
 
 export interface GameHeaderProps {
@@ -51,6 +53,7 @@ export function GameHeader({
 
   return (
     <header className="game-header">
+      {currentSeason() === 'christmas' ? <Garland className="game-header__garland" /> : null}
       <div className="game-header__brand">
         <BrandMark size="sm" />
         <span className="game-header__code">

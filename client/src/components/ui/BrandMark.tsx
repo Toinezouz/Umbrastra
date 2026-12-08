@@ -1,3 +1,5 @@
+import { currentSeason } from '../../lib/season.js';
+
 export interface BrandMarkProps {
   /** `xl` for the home and end screens, `sm` for the game header. */
   size?: 'sm' | 'xl';
@@ -35,6 +37,16 @@ export function BrandMark({ size = 'sm', as = 'span', className = '' }: BrandMar
         <circle cx="32" cy="32" r="16" className="brand__moon" />
         <circle cx="43.3" cy="20.7" r="2.4" className="brand__bead" />
         <path d="M43.3 14.8 V26.6 M37.4 20.7 H49.2" className="brand__spikes" />
+        {currentSeason() === 'christmas' ? (
+          // Christmas: a sprig of holly at the foot of the eclipse.
+          <g className="brand__holly">
+            <path d="M33 52c3-5 9-6 13-4-1 2 1 4-1 5 2 1 0 3 2 4-5 2-11 0-14-5Z" className="brand__leaf" />
+            <path d="M33 52c-3-5-9-6-13-4 1 2-1 4 1 5-2 1 0 3-2 4 5 2 11 0 14-5Z" className="brand__leaf" />
+            <circle cx="31" cy="49" r="2.6" className="brand__berry" />
+            <circle cx="35.4" cy="48.4" r="2.6" className="brand__berry" />
+            <circle cx="33.2" cy="45.2" r="2.6" className="brand__berry" />
+          </g>
+        ) : null}
       </svg>
       <span className="brand__word">UMBRASTRA</span>
     </Tag>

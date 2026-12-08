@@ -67,10 +67,17 @@ test.describe('Light and dark themes', () => {
 
   test('the browser bar follows the theme too', async ({ browser }) => {
     const page = await openHome(browser, 'light');
+    // The bar takes the page's own colour, which also follows the season
+    // (see client/src/lib/season.ts): compared to the page, not to a value.
     const meta = page.locator('meta[name="theme-color"]');
-    await expect(meta).toHaveAttribute('content', /#0e121b/i);
+    const pageColor = (): Promise<string> =>
+      page.evaluate(() =>
+        getComputedStyle(document.documentElement).getPropertyValue('--c-cream').trim().toLowerCase(),
+      );
+    expect((await meta.getAttribute('content'))?.toLowerCase()).toBe(await pageColor());
     await page.getByTestId('theme-light').click();
-    await expect(meta).toHaveAttribute('content', /#f3f2ee/i);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    expect((await meta.getAttribute('content'))?.toLowerCase()).toBe(await pageColor());
   });
 
   test('the theme can change mid-game without disturbing it', async ({ browser }) => {

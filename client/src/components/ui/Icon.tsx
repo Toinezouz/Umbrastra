@@ -23,10 +23,14 @@ export type IconName =
   | 'copy'
   | 'heart'
   | 'more'
+  | 'snowflake'
   | 'contrast'
   | 'close';
 
 const PATHS: Record<IconName, JSX.Element> = {
+  snowflake: (
+    <path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5M9.6 4.2 12 6.4l2.4-2.2M9.6 19.8 12 17.6l2.4 2.2" />
+  ),
   more: (
     <>
       <circle cx="5.5" cy="12" r="1.3" fill="currentColor" />

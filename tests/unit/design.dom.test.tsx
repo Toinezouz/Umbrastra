@@ -12,7 +12,7 @@ afterEach(() => {
   cleanup();
 });
 
-const STYLES = ['tokens', 'base', 'ui', 'game', 'deduction', 'screens'].map((name) => ({
+const STYLES = ['tokens', 'base', 'ui', 'game', 'deduction', 'screens', 'season'].map((name) => ({
   name,
   css: readFileSync(new URL(`../../client/src/styles/${name}.css`, import.meta.url), 'utf8'),
 }));

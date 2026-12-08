@@ -1,0 +1,392 @@
+/* ==========================================================================
+   Seasons: the Christmas look (1 December – 6 January)
+   Set by `<html data-season="christmas">` (see client/src/lib/season.ts).
+   The same quiet observatory, on a winter night: pine-green night and snow
+   paper instead of slate and stone, cranberry for the main buttons, warm
+   gold, and a few decorations: a garland of lights in the five
+   constellation colours, snowflakes, snowy hills, and the stars hung like
+   baubles. The constellation colours themselves never change: the star
+   chart still matches the table. Nothing loops: the only movement is one
+   short snowfall when the page opens, and one at the end of a won game.
+   ========================================================================== */
+
+/* --- Palette ----------------------------------------------------------------- */
+
+/* Light: snow-white paper, pine ink, cranberry. */
+:root[data-season='christmas'] {
+  --c-cream: #f6f1e7;
+  --c-cream-deep: #ede5d6;
+  --c-cream-shadow: #ddd3c1;
+  --c-paper: #fffdf8;
+  --c-ink: #1f2a24;
+  --c-ink-soft: #55625a;
+  --c-violet: #a3302e;
+  --c-violet-dark: #87262a;
+  --c-magenta: #8a2f4f;
+  --c-gold: #7d5a0c;
+  --c-gold-bright: #d9a93a;
+  --c-on-vivid: #1f2a24;
+  --c-line: rgba(31, 42, 36, 0.2);
+  --c-line-soft: rgba(31, 42, 36, 0.1);
+  --c-wash: rgba(31, 42, 36, 0.045);
+  --c-rule: rgba(31, 42, 36, 0.14);
+  --c-dot: rgba(31, 42, 36, 0.14);
+  --c-dot-soft: rgba(31, 42, 36, 0.08);
+  --c-bar: rgba(246, 241, 231, 0.94);
+  --c-rays: rgba(31, 42, 36, 0.1);
+  --c-veil: #f6f1e7;
+  --c-toast-bg: #1f3a30;
+  --c-toast-fg: #f6f1e7;
+  --c-gold-tint: rgba(217, 169, 58, 0.2);
+  --c-gold-wash: rgba(217, 169, 58, 0.13);
+  --c-accent-tint: rgba(163, 48, 46, 0.08);
+  --c-magenta-tint: rgba(138, 47, 79, 0.1);
+  --btn-primary-bg: #b23a37;
+  --btn-primary-bg-hover: #9e3230;
+  --btn-primary-ink: #fffdf8;
+  --rack-face: #fffdf8;
+  --rack-line-rgb: 31, 42, 36;
+  --plate-face: #1f3a30;
+  --plate-ink: #f6f1e7;
+  --eclipse-face: #102019;
+  --sky-face: #14261f;
+  --shadow-rgb: 31, 42, 36;
+  /* Decorations. */
+  --snow: #ffffff;
+  --snow-shade: #e4ddcf;
+  --pine: rgba(31, 58, 48, 0.34);
+  --flake: rgba(85, 110, 130, 0.35);
+  --ornament-cap: #c9a24a;
+  --garland-wire: rgba(31, 42, 36, 0.45);
+}
+
+/* Dark: a pine-green Christmas night, snow-white text. */
+:root[data-theme='dark'][data-season='christmas'] {
+  --c-cream: #0c1613;
+  --c-cream-deep: #10201b;
+  --c-cream-shadow: #070d0b;
+  --c-paper: #13241f;
+  --c-ink: #eef0e8;
+  --c-ink-soft: #a9b8ae;
+  --c-violet: #f0a3a3;
+  --c-violet-dark: #e48a8a;
+  --c-magenta: #f3b0c0;
+  --c-gold: #f0cf7a;
+  --c-gold-bright: #f2d27e;
+  --c-surface-hi: #1a2f28;
+  --c-field: #0a1310;
+  --c-line: rgba(238, 240, 232, 0.16);
+  --c-line-soft: rgba(238, 240, 232, 0.08);
+  --c-wash: rgba(238, 240, 232, 0.045);
+  --c-rule: rgba(238, 240, 232, 0.1);
+  --c-gloss-panel: rgba(19, 36, 31, 0.7);
+  --c-dot: rgba(238, 240, 232, 0.3);
+  --c-dot-soft: rgba(238, 240, 232, 0.15);
+  --c-bar: rgba(12, 22, 19, 0.94);
+  --c-rays: rgba(238, 240, 232, 0.08);
+  --c-veil: #0c1613;
+  --c-toast-bg: #1f3a30;
+  --c-toast-fg: #eef0e8;
+  --c-gold-tint: rgba(242, 210, 126, 0.14);
+  --c-gold-wash: rgba(242, 210, 126, 0.05);
+  --c-accent-tint: rgba(240, 163, 163, 0.1);
+  --c-magenta-tint: rgba(243, 176, 192, 0.1);
+  --btn-primary-bg: #c8423f;
+  --btn-primary-bg-hover: #d65450;
+  --btn-primary-ink: #fffdf8;
+  --rack-face: #13241f;
+  --rack-line-rgb: 238, 240, 232;
+  --rack-slot-filled: rgba(238, 240, 232, 0.05);
+  --plate-face: #1f3a30;
+  --plate-ink: #eef0e8;
+  --eclipse-face: #0a1512;
+  --sky-face: #0d1915;
+  --shadow-rgb: 0, 0, 0;
+  --snow: #e8eee9;
+  --snow-shade: #c9d4cd;
+  --pine: rgba(4, 10, 8, 0.75);
+  --flake: rgba(238, 240, 232, 0.32);
+  --ornament-cap: #d4b25e;
+  --garland-wire: rgba(238, 240, 232, 0.35);
+}
+
+/* High contrast keeps its stronger text and lines, in the season's tones. */
+:root[data-season='christmas'][data-contrast='high'] {
+  --c-ink: #0e1511;
+  --c-ink-soft: #33403a;
+  --c-line: rgba(31, 42, 36, 0.5);
+  --c-line-soft: rgba(31, 42, 36, 0.28);
+  --c-rule: rgba(31, 42, 36, 0.42);
+  --c-gold: #5f4408;
+  --c-violet: #85211f;
+}
+
+:root[data-theme='dark'][data-season='christmas'][data-contrast='high'] {
+  --c-ink: #fbfcf8;
+  --c-ink-soft: #d2dcd5;
+  --c-line: rgba(238, 240, 232, 0.42);
+  --c-line-soft: rgba(238, 240, 232, 0.24);
+  --c-rule: rgba(238, 240, 232, 0.36);
+  --c-gold: #f6dd9c;
+  --c-violet: #f7c0c0;
+  --star-ink: #ffffff;
+}
+
+/* Notifications: the info icon in gold, like the lights. */
+[data-season='christmas'] .toast--info .toast__icon {
+  color: var(--c-gold-bright);
+}
+
+/* --- The night behind everything ---------------------------------------------- */
+
+[data-season='christmas'] .sky {
+  background:
+    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(200, 66, 63, 0.07), transparent 70%),
+    radial-gradient(ellipse 70% 40% at 50% 110%, rgba(232, 238, 233, 0.05), transparent 70%);
+}
+
+.sky__garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 46px;
+}
+
+.sky__flake {
+  position: absolute;
+  fill: none;
+  stroke: var(--flake);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sky__hills {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 110px;
+}
+
+.sky__hill--back {
+  fill: var(--snow-shade);
+  opacity: 0.18;
+}
+
+.sky__hill--front {
+  fill: var(--snow);
+  opacity: 0.16;
+}
+
+:root:not([data-theme='dark']) .sky__hill--back {
+  opacity: 0.8;
+}
+
+:root:not([data-theme='dark']) .sky__hill--front {
+  opacity: 1;
+}
+
+.sky__tree {
+  position: absolute;
+  bottom: 24px;
+  fill: var(--pine);
+}
+
+/* One snowfall when the page opens: a single pass, then the flakes melt
+   away and the sky is still. */
+.sky__snowfall {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -100vh;
+  height: 100vh;
+  background-image:
+    radial-gradient(circle at 20% 30%, var(--snow) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 70% 60%, var(--snow) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 45% 85%, var(--snow) 0 2px, transparent 2.8px),
+    radial-gradient(circle at 85% 15%, var(--snow) 0 1.4px, transparent 2.2px);
+  background-size: 190px 170px, 130px 150px, 260px 230px, 170px 210px;
+  opacity: 0;
+  animation: gf-snowfall 11s linear 0.3s 1 both;
+}
+
+:root:not([data-theme='dark']) .sky__snowfall {
+  --snow: rgba(120, 145, 165, 0.55);
+}
+
+@keyframes gf-snowfall {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  8% {
+    opacity: 0.8;
+  }
+  80% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(170vh);
+  }
+}
+
+/* --- Garland ---------------------------------------------------------------------- */
+
+.garland {
+  display: block;
+  pointer-events: none;
+}
+
+.garland__wire {
+  fill: none;
+  stroke: var(--garland-wire);
+  stroke-width: 1.4;
+}
+
+.garland__glow {
+  fill: var(--tile-face);
+  opacity: 0.14;
+}
+
+.garland__cap {
+  fill: var(--ornament-cap);
+}
+
+.garland__glass {
+  fill: var(--tile-face);
+}
+
+/* Under the game header: the lights hang from its lower edge. */
+.game-header__garland {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  width: 100%;
+  height: 22px;
+  margin-top: -3px;
+}
+
+/* --- Brand: holly at the foot of the eclipse -------------------------------------- */
+
+.brand__leaf {
+  fill: #3f7a4e;
+  stroke: #24492e;
+  stroke-width: 0.6;
+}
+
+.brand__berry {
+  fill: #c8423f;
+}
+
+/* --- Home --------------------------------------------------------------------------- */
+
+.home__season {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin: var(--sp-4) 0 0;
+  padding: 0.25em 0.8em;
+  border-radius: var(--r-pill);
+  background: var(--c-accent-tint);
+  color: var(--c-violet);
+  font-family: var(--font-title);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+[data-season='christmas'] .home__tagline {
+  margin-top: var(--sp-3);
+}
+
+/* --- Stars, hung like baubles ---------------------------------------------------------
+   Each star gets the cap and loop of a Christmas bauble, and a small
+   highlight on its glass. Its ring, figure, number and sparks are unchanged. */
+
+[data-season='christmas'] .tile:not(.tile--xs)::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(var(--tile-w) * -0.2);
+  width: calc(var(--tile-w) * 0.24);
+  height: calc(var(--tile-w) * 0.22);
+  transform: translateX(-50%);
+  background:
+    radial-gradient(closest-side, transparent 52%, var(--ornament-cap) 56% 86%, transparent 90%) top center / 62% 60% no-repeat,
+    linear-gradient(90deg, rgba(0, 0, 0, 0.18), transparent 40%, rgba(255, 255, 255, 0.25) 60%, transparent) bottom center / 100% 52% no-repeat,
+    linear-gradient(var(--ornament-cap), var(--ornament-cap)) bottom center / 100% 52% no-repeat;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+[data-season='christmas'] .tile:not(.tile-back) {
+  background:
+    radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.14), transparent 26%),
+    color-mix(in srgb, var(--tile-face, transparent) 15%, var(--sky-face));
+}
+
+[data-season='christmas'] .tile--clickable:not(.tile-back):hover:not(:disabled),
+[data-season='christmas'] .tile--selected:not(.tile-back) {
+  background:
+    radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.16), transparent 26%),
+    color-mix(in srgb, var(--tile-face, transparent) 30%, var(--sky-face));
+}
+
+/* Stacked stars: only the top one shows its cap, so no cap ever covers the
+   sparks of the star above it. */
+[data-season='christmas'] .tile-stack__item + .tile-stack__item .tile::after {
+  display: none;
+}
+
+/* Room above each row for the caps. */
+[data-season='christmas'] .rack__track,
+[data-season='christmas'] .pool__tiles {
+  padding-top: 14px;
+}
+
+[data-season='christmas'] .rack__board {
+  padding-top: var(--sp-3);
+}
+
+[data-season='christmas'] .howto__row,
+[data-season='christmas'] .howto__legend,
+[data-season='christmas'] .dialog-tile-row,
+[data-season='christmas'] .game-over__tiles {
+  padding-top: 14px;
+}
+
+/* --- The end of a won game: snow over the eclipse ------------------------------------ */
+
+[data-season='christmas'] .celebration.is-won .celebration__sky::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -100vh;
+  height: 100vh;
+  background-image:
+    radial-gradient(circle at 20% 30%, #e8eee9 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 70% 60%, #e8eee9 0 1.2px, transparent 2px),
+    radial-gradient(circle at 45% 85%, #e8eee9 0 2px, transparent 2.8px);
+  background-size: 190px 170px, 130px 150px, 260px 230px;
+  opacity: 0;
+  animation: gf-snowfall 12s linear 2.6s 1 both;
+}
+
+[data-season='christmas'] .game-over {
+  background: radial-gradient(ellipse at 50% 25%, #16302a 0%, #0c1613 70%);
+}
+
+/* --- Reduced motion: no snowfall at all ----------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .sky__snowfall,
+  [data-season='christmas'] .celebration__sky::after {
+    display: none;
+  }
+}

@@ -8,6 +8,7 @@ import './styles/ui.css';
 import './styles/game.css';
 import './styles/deduction.css';
 import './styles/screens.css';
+import './styles/season.css';
 import { App } from './app/App.js';
 import { GameProvider } from './app/GameContext.js';
 import { ToastProvider } from './hooks/useToasts.js';
@@ -20,6 +21,7 @@ import {
   savePreferences,
 } from './lib/storage.js';
 import { readInviteCode } from './lib/invite.js';
+import { applySeason, seasonFor } from './lib/season.js';
 
 const container = document.getElementById('root');
 if (!container) {
@@ -27,6 +29,8 @@ if (!container) {
 }
 
 migrateLegacyStorage();
+// The season first: the theme's browser-bar colour depends on it.
+applySeason(seasonFor(new Date()));
 const preferences = loadPreferences();
 
 /*

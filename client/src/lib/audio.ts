@@ -1,3 +1,5 @@
+import { currentSeason } from './season.js';
+
 /**
  * Fully synthesised sound (Web Audio API): no file to download, no external
  * asset. The game works perfectly well when sound is unavailable or off.
@@ -87,6 +89,27 @@ const SOUNDS: Record<SoundName, Note[]> = {
   ],
 };
 
+/**
+ * Christmas season: the win plays the opening of "Jingle Bells" (James Lord
+ * Pierpont, 1857, in the public domain), on a bell-like sound.
+ */
+const JINGLE: Note[] = (
+  [
+    [659, 0.18], [659, 0.18], [659, 0.36],
+    [659, 0.18], [659, 0.18], [659, 0.36],
+    [659, 0.18], [784, 0.18], [523, 0.27], [587, 0.09], [659, 0.6],
+  ] as const
+).reduce<{ notes: Note[]; at: number }>(
+  (acc, [frequency, length]) => {
+    acc.notes.push({ frequency, at: acc.at, duration: length + 0.12, gain: 0.06 });
+    // A higher, quieter partial: what makes it ring like a bell.
+    acc.notes.push({ frequency: frequency * 2.76, at: acc.at, duration: length * 0.6, gain: 0.015 });
+    acc.at += length;
+    return acc;
+  },
+  { notes: [], at: 0 },
+).notes;
+
 let context: AudioContext | null = null;
 let enabled = true;
 
@@ -131,7 +154,8 @@ export function playSound(name: SoundName): void {
     void ctx.resume();
   }
   const now = ctx.currentTime;
-  for (const note of SOUNDS[name]) {
+  const notes = name === 'victory' && currentSeason() === 'christmas' ? JINGLE : SOUNDS[name];
+  for (const note of notes) {
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = note.type ?? 'sine';

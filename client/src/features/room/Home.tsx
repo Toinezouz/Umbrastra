@@ -13,6 +13,8 @@ import { LanguageSwitch } from '../../components/ui/LanguageSwitch.js';
 import { ThemeSwitch } from '../../components/ui/ThemeSwitch.js';
 import { ContrastSwitch } from '../../components/ui/ContrastSwitch.js';
 import { Asterism } from '../../components/game/Asterism.js';
+import { Icon } from '../../components/ui/Icon.js';
+import { currentSeason } from '../../lib/season.js';
 import { BrandMark } from '../../components/ui/BrandMark.js';
 import { SkyChart } from '../../components/ui/SkyChart.js';
 import type { Theme } from '../../lib/theme.js';
@@ -86,6 +88,11 @@ export function Home({
       <div className="home__hero">
         <SkyChart />
         <BrandMark size="xl" as="h1" />
+        {currentSeason() === 'christmas' ? (
+          <p className="home__season" data-testid="season-badge">
+            <Icon name="snowflake" size={16} /> {t('season.christmas')}
+          </p>
+        ) : null}
         <p className="home__tagline">{t('home.tagline')}</p>
         <p className="home__sub">{t('home.pitch')}</p>
         <p className="home__players">{t('home.players')}</p>

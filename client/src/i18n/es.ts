@@ -111,6 +111,7 @@ export const es: Messages = {
   'theme.current': 'Tema: {mode}. Pulsa para cambiar.',
   'contrast.label': 'Alto contraste',
   'header.more': 'Más opciones',
+  'season.christmas': 'Edición navideña',
 
   // --- Sorteo inicial ------------------------------------------------------
   'roulette.question': '¿Quién empieza?',

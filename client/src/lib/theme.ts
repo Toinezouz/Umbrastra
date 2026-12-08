@@ -31,10 +31,12 @@ export const THEME_COLORS: Record<Theme, string> = {
   dark: '#0e121b',
 };
 
-/**
- * Applies the theme to the document and updates `theme-color` (the colour
- * of the browser bar on phones).
- */
+/** The same during the Christmas season (see season.ts): pine night, snow paper. */
+export const CHRISTMAS_THEME_COLORS: Record<Theme, string> = {
+  light: '#f6f1e7',
+  dark: '#0c1613',
+};
+
 /**
  * High contrast: stronger text and lines, in either theme. A separate
  * setting, on `<html data-contrast="high">`.
@@ -50,13 +52,19 @@ export function applyContrast(high: boolean): void {
   }
 }
 
+/**
+ * Applies the theme to the document and updates `theme-color` (the colour
+ * of the browser bar on phones), which follows the season too.
+ */
 export function applyTheme(theme: Theme): void {
   if (typeof document === 'undefined') {
     return;
   }
-  document.documentElement.dataset['theme'] = theme;
+  const root = document.documentElement;
+  root.dataset['theme'] = theme;
+  const colors = root.dataset['season'] === 'christmas' ? CHRISTMAS_THEME_COLORS : THEME_COLORS;
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute('content', THEME_COLORS[theme]);
+    meta.setAttribute('content', colors[theme]);
   }
 }

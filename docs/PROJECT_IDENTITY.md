@@ -209,6 +209,27 @@ stylesheets.
 - **Sounds** are soft: sine and triangle waves, low volume, one pentatonic
   scale.
 
+## Seasons
+
+From **1 December to 6 January** the game wears its **Christmas look**, by
+itself, then returns to its everyday look. The date of the player's own
+device decides; nothing needs switching on or off. The rules, the texts and
+the colours of the five constellations never change with the season.
+
+- **Palette** — a pine-green night (`#0c1613`) and snow-white paper
+  (`#f6f1e7`), pine ink, cranberry for the main buttons (`#c8423f` /
+  `#b23a37`), warm gold.
+- **The stars are hung like baubles**: a gold cap and loop above each disc,
+  a small highlight on its glass. Ring, figure, number and sparks unchanged.
+- **Decorations**, all still: a garland of lights in the five constellation
+  colours (across the top of the page, and hanging from the game header), a
+  few snowflakes, snowy hills with pine trees, holly at the foot of the
+  eclipse, and a "Holiday edition" badge on the home screen.
+- **Movement** stays rare: one short snowfall when the page opens, and one
+  over the eclipse after a won game. None under "reduce motion".
+- **Sound**: a won game plays the opening of *Jingle Bells* (1857, public
+  domain) on a bell-like tone.
+
 ## Moments
 
 - **A star is placed** — it settles into its gap from just above, and the
